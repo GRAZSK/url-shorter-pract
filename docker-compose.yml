@@ -8,17 +8,23 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "5433:5432"   # ← поменял 5432 на 5433, чтобы не конфликтовать с локальной БД
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shortener"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
 
   app:
     build:
       context: ./backend
       dockerfile: Dockerfile
     env_file: .env
-    ports:
-      - "8080:8080"
+    # ← УБРАЛИ ports: "8080:8080" — это был источник падения!
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   nginx:
     image: nginx:alpine

@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>URL-shorter</title>
-    <link href="s" rel="stylesheet">
-
     <style>
+        @font-face {
+            font-family: chick;
+            src: url(https://dl.dropbox.com/s/wrt1sab5vv6r25n/CHICK___.TTF);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -20,237 +23,221 @@
             overflow-x: hidden;
         }
 
-            @font-face {
-            font-family:chick;
-            src:url(https://dl.dropbox.com/s/wrt1sab5vv6r25n/CHICK___.TTF);
-            }
-            
-
-
-      
-
-        /* Оверлей */
+        /* ===== ОВЕРЛЕЙ АВТОРИЗАЦИИ ===== */
         .auth-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.35);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 9999;
-        animation: fadeIn 0.3s ease;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
         }
 
         @keyframes fadeIn {
-        from { opacity: 0; }
-        to   { opacity: 1; }
+            from { opacity: 0; }
+            to   { opacity: 1; }
         }
 
         @keyframes slideUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to   { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* Карточка */
         .auth-card {
-        width: 655px;
-        height: 743px;
-        border-radius: 41.57px;
-        background: linear-gradient(205.31deg, rgba(244, 201, 216, 0.51) 0%, rgba(255, 234, 241, 0.244) 100%);
-        box-shadow: 0px 4px 20px 5px rgba(209, 51, 116, 0.52);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 50px 40px;
-        animation: slideUp 0.4s ease;
-        position: relative;
-        overflow: hidden;
+            width: 655px;
+            height: 743px;
+            border-radius: 41.57px;
+            background: linear-gradient(205.31deg, rgba(244, 201, 216, 0.51) 0%, rgba(255, 234, 241, 0.244) 100%);
+            box-shadow: 0px 4px 20px 5px rgba(209, 51, 116, 0.52);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 40px;
+            animation: slideUp 0.4s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Кнопка ВОЙТИ */
         .btn-login {
-            font-family:chick;
-        background: #e84393;
-        color: #000;
-        font-size: 28px;
-        font-weight: 700;
-        letter-spacing: 3px;
-        padding: 18px 60px;
-        border: none;
-        border-radius: 20px;
-        cursor: pointer;
-        box-shadow: 0 4px 15px rgba(232, 67, 147, 0.5);
-        transition: transform 0.2s, box-shadow 0.2s;
-        margin-bottom: 50px;
-        }
-        .btn-login:hover {
-        transform: scale(1.05);
-        box-shadow: 0 6px 25px rgba(232, 67, 147, 0.7);
+            font-family: chick;
+            background: #e84393;
+            color: #000;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            padding: 18px 60px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 50px;
         }
 
-        /* Аккордеон */
+        .btn-login:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(232, 67, 147, 0.7);
+        }
+
         .accordion-container {
-        width: 100%;
-        max-width: 520px;
-        margin-bottom: 40px;
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 40px;
         }
 
         .accordion-header {
-        width: 100%;
-        background: rgba(220, 190, 210, 0.45);
-        border: none;
-        border-radius: 20px 20px 0 0;
-        padding: 22px 30px;
-        font-size: 20px;
-        font-weight: 600;
-        color: #333;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: background 0.3s;
+            width: 100%;
+            background: rgba(220, 190, 210, 0.45);
+            border: none;
+            border-radius: 20px 20px 0 0;
+            padding: 22px 30px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            font-family: chick;
         }
+
         .accordion-header:hover {
-        background: rgba(220, 190, 210, 0.65);
+            background: rgba(220, 190, 210, 0.65);
         }
 
         .accordion-header .arrow {
-        font-size: 18px;
-        transition: transform 0.3s;
+            font-size: 18px;
+            transition: transform 0.3s;
         }
+
         .accordion-header.open .arrow {
-        transform: rotate(180deg);
+            transform: rotate(180deg);
         }
 
         .accordion-body {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.4s ease;
-        background: rgba(240, 210, 225, 0.35);
-        border-radius: 0 0 20px 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: rgba(240, 210, 225, 0.35);
+            border-radius: 0 0 20px 20px;
         }
+
         .accordion-body.open {
-        max-height: 300px;
+            max-height: 300px;
         }
 
         .accordion-option {
-        padding: 20px 30px;
-        font-size: 18px;
-        color: #333;
-        cursor: pointer;
-        transition: background 0.2s, padding-left 0.2s;
-        border-bottom: 1px solid rgba(200, 170, 190, 0.3);
-        }
-        .accordion-option:last-child {
-        border-bottom: none;
-        }
-        .accordion-option:hover {
-        background: rgba(232, 67, 147, 0.15);
-        padding-left: 40px;
-        }
-        .accordion-option.selected {
-        background: rgba(232, 67, 147, 0.25);
-        font-weight: 700;
+            padding: 20px 30px;
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+            transition: background 0.2s, padding-left 0.2s;
+            border-bottom: 1px solid rgba(200, 170, 190, 0.3);
+            font-family: chick;
         }
 
-        /* Поле пароля */
+        .accordion-option:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-option:hover {
+            background: rgba(232, 67, 147, 0.15);
+            padding-left: 40px;
+        }
+
+        .accordion-option.selected {
+            background: rgba(232, 67, 147, 0.25);
+            font-weight: 700;
+        }
+
         .password-container {
-        width: 100%;
-        max-width: 520px;
-        margin-top: 10px;
+            width: 100%;
+            max-width: 520px;
+            margin-top: 10px;
         }
 
         .password-input {
-        width: 100%;
-        padding: 25px 30px;
-        font-size: 22px;
-        border: none;
-        border-radius: 20px;
-        background: rgba(240, 200, 220, 0.55);
-        color: #333;
-        outline: none;
-        transition: box-shadow 0.3s, background 0.3s;
+            width: 100%;
+            padding: 25px 30px;
+            font-size: 22px;
+            border: none;
+            border-radius: 20px;
+            background: rgba(240, 200, 220, 0.55);
+            color: #333;
+            outline: none;
+            transition: box-shadow 0.3s, background 0.3s;
+            font-family: chick;
         }
+
         .password-input::placeholder {
-        color: #999;
+            color: #999;
         }
+
         .password-input:focus {
-        background: rgba(240, 200, 220, 0.8);
-        box-shadow: 0 0 0 3px rgba(232, 67, 147, 0.3);
+            background: rgba(240, 200, 220, 0.8);
+            box-shadow: 0 0 0 3px rgba(232, 67, 147, 0.3);
         }
+
         .password-input.error {
-        background: rgba(255, 100, 130, 0.4);
-        box-shadow: 0 0 0 3px rgba(255, 50, 80, 0.5);
-        animation: shake 0.4s ease;
+            background: rgba(255, 100, 130, 0.4);
+            box-shadow: 0 0 0 3px rgba(255, 50, 80, 0.5);
+            animation: shake 0.4s ease;
         }
 
         @keyframes shake {
-        0%, 100% { transform: translateX(0); }
-        20%      { transform: translateX(-10px); }
-        40%      { transform: translateX(10px); }
-        60%      { transform: translateX(-6px); }
-        80%      { transform: translateX(6px); }
+            0%, 100% { transform: translateX(0); }
+            20%      { transform: translateX(-10px); }
+            40%      { transform: translateX(10px); }
+            60%      { transform: translateX(-6px); }
+            80%      { transform: translateX(6px); }
         }
 
-        /* Сообщения */
         .error-msg {
-        color: #e74c3c;
-        font-size: 16px;
-        margin-top: 12px;
-        text-align: center;
-        min-height: 22px;
-        font-weight: 600;
+            color: #e74c3c;
+            font-size: 16px;
+            margin-top: 12px;
+            text-align: center;
+            min-height: 22px;
+            font-weight: 600;
         }
 
         .success-msg {
-        color: #27ae60;
-        font-size: 18px;
-        margin-top: 12px;
-        text-align: center;
-        font-weight: 700;
+            color: #27ae60;
+            font-size: 18px;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 700;
         }
 
-        /* Кнопка подтверждения */
         .btn-confirm {
-        margin-top: 25px;
-        background: #e84393;
-        color: #fff;
-        font-size: 20px;
-        font-weight: 700;
-        padding: 16px 50px;
-        border: none;
-        border-radius: 18px;
-        cursor: pointer;
-        box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
-        transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
-        opacity: 0.5;
-        pointer-events: none;
-        }
-        .btn-confirm.active {
-        opacity: 1;
-        pointer-events: all;
-        }
-        .btn-confirm.active:hover {
-        transform: scale(1.05);
-        box-shadow: 0 6px 25px rgba(232, 67, 147, 0.7);
+            margin-top: 25px;
+            background: #e84393;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            opacity: 0.5;
+            pointer-events: none;
+            font-family: chick;
         }
 
-        /* Скрытый контент страницы */
-        .page-content {
-        display: none;
-        text-align: center;
-        padding: 60px;
+        .btn-confirm.active {
+            opacity: 1;
+            pointer-events: all;
         }
-        .page-content h1 {
-        font-size: 42px;
-        color: #e84393;
-        margin-bottom: 20px;
+
+        .btn-confirm.active:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(232, 67, 147, 0.7);
         }
-        .page-content p {
-        font-size: 22px;
-        color: #555;
-        }
-        
 
         /* ===== ШАПКА ===== */
         .header {
@@ -267,16 +254,15 @@
             font-size: 40px;
             font-weight: 400;
             letter-spacing: 1px;
+            font-family: chick;
         }
 
-        /* ===== ДЕКОРАТИВНАЯ ПОЛОСА ===== */
         .header-decoration {
             width: 100%;
             height: 121px;
             background: url('/img/pic.gif') center / cover no-repeat;
         }
 
-        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
         .main-content {
             position: relative;
             width: 100%;
@@ -290,29 +276,34 @@
         }
 
         .side-decoration {
+            position: absolute;
             top: 50%;
             transform: translateY(-50%);
             width: 304px;
             height: 1014px;
             background: url('/img/394.gif') center / cover no-repeat;
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .side-decoration.left {
-            left: 0;
-        }
-
-        .side-decoration.right {
-            right: 0;
-        }
+        .side-decoration.left { left: 0; }
+        .side-decoration.right { right: 0; }
 
         .center-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             width: 879px;
             height: 887px;
             background: url('/img/ramka.png') center / contain no-repeat;
+            z-index: 50;
+            pointer-events: none;
         }
 
-        /* ===== КАРТОЧКА ФОРМЫ ===== */
         .form-card {
+            position: relative;
+            z-index: 2;
             width: 610px;
             max-width: 90%;
             background: #E9A5B4;
@@ -330,7 +321,7 @@
             font-size: 32px;
             font-weight: 400;
             text-align: center;
-            font-family:chick;
+            font-family: chick;
         }
 
         .input-field {
@@ -341,7 +332,7 @@
             border: none;
             border-radius: 8px;
             padding: 0 16px;
-            font-family:chick;
+            font-family: chick;
             font-size: 16px;
             color: #333;
             box-shadow: inset 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
@@ -349,9 +340,7 @@
             transition: box-shadow 0.3s ease, background 0.3s ease;
         }
 
-        .input-field::placeholder {
-            color: #999;
-        }
+        .input-field::placeholder { color: #999; }
 
         .input-field:focus {
             background: #FFD0DC;
@@ -380,8 +369,11 @@
             opacity: 0.9;
         }
 
-        .submit-btn:active {
-            transform: scale(0.97);
+        .submit-btn:active { transform: scale(0.97); }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .bottom-image {
@@ -394,7 +386,6 @@
 
         .message {
             color: #FFFFFF;
-            
             font-size: 18px;
             text-align: center;
             min-height: 24px;
@@ -404,7 +395,7 @@
         .message.success {
             color: #abdbac;
             font-weight: 600;
-            font-family:chick;
+            font-family: chick;
         }
 
         .message.error {
@@ -414,7 +405,7 @@
 
         .result-link {
             color: #d62d66;
-            font-family:chick;
+            font-family: chick;
             font-size: 50px;
             word-break: break-all;
             text-align: center;
@@ -427,15 +418,9 @@
             text-decoration: none;
         }
 
-        .result-link:hover {
-            background: rgba(255, 255, 255, 0.35);
-        }
+        .result-link:hover { background: rgba(255, 255, 255, 0.35); }
+        .result-link.visible { display: block; }
 
-        .result-link.visible {
-            display: block;
-        }
-
-        /* ===== ФУТЕР ===== */
         .footer {
             width: 100%;
             height: 104px;
@@ -446,70 +431,32 @@
         }
 
         .footer p {
-            font-family:chick;
+            font-family: chick;
             color: #78c8d7;
             font-size: 20px;
             font-weight: 400;
         }
 
-        /* ===== АДАПТИВНОСТЬ ===== */
         @media (max-width: 1200px) {
-            .side-decoration {
-                width: 200px;
-                height: 700px;
-            }
-            .center-image {
-                width: 600px;
-                height: 600px;
-            }
-            .form-card {
-                width: 500px;
-                padding: 50px 30px;
-            }
-            .header h1 {
-                font-size: 32px;
-            }
-            .form-card label {
-                font-size: 26px;
-            }
+            .side-decoration { width: 200px; height: 700px; }
+            .center-image { width: 600px; height: 600px; }
+            .form-card { width: 500px; padding: 50px 30px; }
+            .header h1 { font-size: 32px; }
+            .form-card label { font-size: 26px; }
         }
 
         @media (max-width: 768px) {
-            .side-decoration {
-                display: none;
-            }
-            .center-image {
-                width: 100%;
-                height: 400px;
-                opacity: 0.3;
-            }
-            .header h1 {
-                font-size: 28px;
-            }
-            .header-decoration {
-                height: 80px;
-            }
-            .form-card {
-                width: 95%;
-                padding: 40px 20px;
-                gap: 20px;
-            }
-            .form-card label {
-                font-size: 22px;
-            }
-            .input-field {
-                width: 100%;
-            }
-            .submit-btn {
-                width: 240px;
-                height: 60px;
-            }
-            .footer p {
-                font-size: 16px;
-            }
-            .footer {
-                height: 80px;
-            }
+            .side-decoration { display: none; }
+            .center-image { width: 100%; height: 400px; opacity: 0.3; }
+            .header h1 { font-size: 28px; }
+            .header-decoration { height: 80px; }
+            .form-card { width: 95%; padding: 40px 20px; gap: 20px; }
+            .form-card label { font-size: 22px; }
+            .input-field { width: 100%; }
+            .submit-btn { width: 240px; height: 60px; }
+            .footer p { font-size: 16px; }
+            .footer { height: 80px; }
+            .auth-card { width: 95%; height: auto; padding: 30px 20px; }
         }
     </style>
 </head>
@@ -525,14 +472,10 @@
 
     <!-- Основной контент -->
     <main class="main-content">
-        <!-- Боковые декорации -->
         <div class="side-decoration left"></div>
         <div class="side-decoration right"></div>
-
-        <!-- Центральное фоновое изображение -->
         <div class="center-image"></div>
 
-        <!-- Карточка с формой -->
         <div class="form-card">
             <label for="originalUrl">ваша ссылка</label>
 
@@ -554,16 +497,12 @@
                 readonly
             >
 
-            <!-- Кнопка отправки -->
-            <button class="submit-btn" id="submitBtn" aria-label="Сократить ссылку"></button>
+            <button class="submit-btn" id="submitBtn" disabled aria-label="Сократить ссылку"></button>
 
-            <!-- Сообщение -->
-            <div class="message" id="message"></div>
+            <div class="message" id="message">⏳ Ожидание авторизации...</div>
 
-            <!-- Кликабельная ссылка-результат -->
             <a class="result-link" id="resultLink" href="#" target="_blank" rel="noopener"></a>
 
-            <!-- Нижнее изображение -->
             <div class="bottom-image"></div>
         </div>
     </main>
@@ -574,371 +513,311 @@
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        // ==========================================
+        // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+        // ==========================================
+        let authToken = null;
+        let isAuthReady = false;
 
-            // 0. АВТОРИЗАЦИЯ: получаем JWT токен при загрузке
-            let authToken = localStorage.getItem('jwt_token');
+        const originalInput = document.getElementById('originalUrl');
+        const shortInput = document.getElementById('shortUrl');
+        const submitBtn = document.getElementById('submitBtn');
+        const message = document.getElementById('message');
+        const resultLink = document.getElementById('resultLink');
 
-            async function ensureAuth() {
-                if (authToken) return; // токен уже есть
+        // ==========================================
+        // JWT АВТОРИЗАЦИЯ (для API)
+        // ==========================================
+        async function ensureJwtAuth() {
+            message.textContent = '⏳ Авторизация в системе...';
+            message.className = 'message';
 
-                const creds = { username: 'demo_user', password: 'demo_pass' };
+            const creds = { username: 'demo_user', password: 'demo_pass' };
 
-                try {
-                    // Пробуем зарегистрировать (если юзер уже есть — получим 400, это нормально)
-                    await fetch('/api/register', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(creds)
-                    });
-                } catch (e) {
-                    console.warn('Регистрация не удалась:', e);
-                }
-
-                try {
-                    const res = await fetch('/api/login', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(creds)
-                    });
-                    const data = await res.json();
-                    if (data.token) {
-                        authToken = data.token;
-                        localStorage.setItem('jwt_token', authToken);
-                    }
-                } catch (e) {
-                    console.error('Не удалось авторизоваться:', e);
-                }
+            // Шаг 1: Регистрация
+            try {
+                await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(creds)
+                });
+            } catch (e) {
+                console.warn('Регистрация:', e);
             }
 
-            // Запускаем авторизацию сразу
-            ensureAuth();
-
-
-            // 1. УПРАВЛЕНИЕ СЛОЯМИ
-            const header = document.querySelector('.header');
-            const headerDecoration = document.querySelector('.header-decoration');
-            const footer = document.querySelector('.footer');
-            const sideDecorations = document.querySelectorAll('.side-decoration');
-            const centerImage = document.querySelector('.center-image');
-            const formCard = document.querySelector('.form-card');
-
-            if (header) {
-                header.style.position = 'relative';
-                header.style.zIndex = '1000';
-            }
-            if (headerDecoration) {
-                headerDecoration.style.position = 'relative';
-                headerDecoration.style.zIndex = '900';
-            }
-            if (footer) {
-                footer.style.position = 'relative';
-                footer.style.zIndex = '900';
-            }
-
-            sideDecorations.forEach(deco => {
-                deco.style.position = 'absolute';
-                deco.style.zIndex = '1';
-                deco.style.pointerEvents = 'none';
-            });
-
-            if (centerImage) {
-                centerImage.style.position = 'absolute';
-                centerImage.style.top = '50%';
-                centerImage.style.left = '50%';
-                centerImage.style.transform = 'translate(-50%, -50%)';
-                centerImage.style.zIndex = '50';
-                centerImage.style.pointerEvents = 'none';
-            }
-
-            if (formCard) {
-                formCard.style.position = 'relative';
-                formCard.style.zIndex = '2';
-            }
-
-            // 2. ЭЛЕМЕНТЫ ФОРМЫ
-
-            const originalInput = document.getElementById('originalUrl');
-            const shortInput = document.getElementById('shortUrl');
-            const submitBtn = document.getElementById('submitBtn');
-            const message = document.getElementById('message');
-            const resultLink = document.getElementById('resultLink');
-
-            // 3. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-
-            function isValidUrl(string) {
-                try {
-                    const url = new URL(string);
-                    return url.protocol === 'http:' || url.protocol === 'https:';
-                } catch (_) {
-                    return false;
-                }
-            }
-
-            function clearMessage() {
-                message.textContent = '';
-                message.className = 'message';
-                originalInput.classList.remove('error');
-            }
-
-            function showMessage(text, type) {
-                message.textContent = text;
-                message.className = 'message ' + type;
-            }
-
-
-            // 4. ОСНОВНАЯ ФУНКЦИЯ СОКРАЩЕНИЯ
-            async function shortenUrl() {
-                clearMessage();
-                resultLink.classList.remove('visible');
-                shortInput.value = '';
-
-                const url = originalInput.value.trim();
-
-                if (!url) {
-                    originalInput.classList.add('error');
-                    showMessage('Пожалуйста, введите ссылку', 'error');
-                    return;
-                }
-
-                if (!isValidUrl(url)) {
-                    originalInput.classList.add('error');
-                    showMessage('Некорректный формат ссылки', 'error');
-                    return;
-                }
-
-
-                if (!authToken) {
-                    await ensureAuth();
-                }
-
-                submitBtn.disabled = true;
-                submitBtn.style.opacity = '0.6';
-                showMessage('Сокращаю...', '');
-
-                try {
-                    const response = await fetch('/api/shorten', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${authToken}`
-                        },
-                        body: JSON.stringify({ url })
-                    });
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        // Показываем реальную ошибку от бэкенда
-                        throw new Error(data.error || `Ошибка сервера (${response.status})`);
-                    }
-
-                    // Бэкенд возвращает fullShortUrl и shortUrl 
-                    const shortUrl = data.shortUrl || data.fullShortUrl || data.shortenedUrl || data.result;
-
-                    if (shortUrl) {
-                        shortInput.value = shortUrl;
-                        resultLink.href = shortUrl;
-                        resultLink.textContent = shortUrl;
-                        resultLink.classList.add('visible');
-                        showMessage('Ссылка успешно сокращена!', 'success');
-                    } else {
-                        throw new Error('Пустой ответ сервера');
-                    }
-                } catch (error) {
-                    console.error('Ошибка:', error);
-                    showMessage(error.message, 'error');
-                } finally {
+            // Шаг 2: Логин
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(creds)
+                });
+                const data = await res.json();
+                if (data.token) {
+                    authToken = data.token;
+                    localStorage.setItem('jwt_token', authToken);
+                    isAuthReady = true;
                     submitBtn.disabled = false;
-                    submitBtn.style.opacity = '1';
+                    message.textContent = '✅ Готово к работе! Введите ссылку';
+                    message.className = 'message success';
+                    console.log('✅ JWT токен получен');
+                } else {
+                    throw new Error('Токен не получен');
+                }
+            } catch (e) {
+                console.error('❌ Ошибка JWT авторизации:', e);
+                message.textContent = '❌ Ошибка авторизации API';
+                message.className = 'message error';
+            }
+        }
+
+        // ==========================================
+        // ФРОНТЕНД АВТОРИЗАЦИЯ (оверлей)
+        // ==========================================
+        (function () {
+            const overlay = document.createElement('div');
+            overlay.className = 'auth-overlay';
+            overlay.id = 'authOverlay';
+
+            const card = document.createElement('div');
+            card.className = 'auth-card';
+
+            const btnLogin = document.createElement('button');
+            btnLogin.className = 'btn-login';
+            btnLogin.textContent = 'ВОЙТИ';
+
+            const accordionContainer = document.createElement('div');
+            accordionContainer.className = 'accordion-container';
+
+            const accordionHeader = document.createElement('button');
+            accordionHeader.className = 'accordion-header';
+            accordionHeader.innerHTML = 'кто вы? <span class="arrow">▼</span>';
+
+            const accordionBody = document.createElement('div');
+            accordionBody.className = 'accordion-body';
+
+            const options = ['разработчик', 'проверяющий'];
+            let selectedRole = null;
+
+            options.forEach(role => {
+                const opt = document.createElement('div');
+                opt.className = 'accordion-option';
+                opt.textContent = role;
+                opt.addEventListener('click', () => {
+                    document.querySelectorAll('.accordion-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selectedRole = role;
+                    checkConfirm();
+                });
+                accordionBody.appendChild(opt);
+            });
+
+            accordionHeader.addEventListener('click', () => {
+                const isOpen = accordionBody.classList.toggle('open');
+                accordionHeader.classList.toggle('open', isOpen);
+            });
+
+            accordionContainer.appendChild(accordionHeader);
+            accordionContainer.appendChild(accordionBody);
+
+            const passwordContainer = document.createElement('div');
+            passwordContainer.className = 'password-container';
+
+            const passwordInput = document.createElement('input');
+            passwordInput.className = 'password-input';
+            passwordInput.type = 'password';
+            passwordInput.placeholder = 'введите пароль';
+            passwordInput.autocomplete = 'off';
+
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'error-msg';
+
+            passwordInput.addEventListener('input', () => {
+                passwordInput.classList.remove('error');
+                errorMsg.textContent = '';
+                checkConfirm();
+            });
+
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') btnConfirm.click();
+            });
+
+            passwordContainer.appendChild(passwordInput);
+            passwordContainer.appendChild(errorMsg);
+
+            const btnConfirm = document.createElement('button');
+            btnConfirm.className = 'btn-confirm';
+            btnConfirm.textContent = 'Подтвердить';
+
+            function checkConfirm() {
+                if (selectedRole && passwordInput.value.trim().length > 0) {
+                    btnConfirm.classList.add('active');
+                } else {
+                    btnConfirm.classList.remove('active');
                 }
             }
 
+            btnConfirm.addEventListener('click', () => {
+                const password = passwordInput.value.trim();
 
-            // 5. ОБРАБОТЧИКИ СОБЫТИЙ
-
-            submitBtn.addEventListener('click', shortenUrl);
-
-            originalInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    shortenUrl();
+                if (!selectedRole) {
+                    errorMsg.textContent = '⚠ Выберите роль';
+                    return;
                 }
+
+                if (password !== '123') {
+                    passwordInput.classList.add('error');
+                    errorMsg.textContent = '❌ Неверный пароль! Попробуйте ещё раз.';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    btnConfirm.classList.remove('active');
+                    return;
+                }
+
+                errorMsg.className = 'success-msg';
+                errorMsg.textContent = `✅ Добро пожаловать, ${selectedRole}!`;
+                btnConfirm.disabled = true;
+
+                setTimeout(() => {
+                    overlay.style.opacity = '0';
+                    overlay.style.transition = 'opacity 0.4s';
+                    setTimeout(() => {
+                        overlay.remove();
+                        // Запускаем JWT авторизацию после фронтенд-авторизации
+                        ensureJwtAuth();
+                    }, 400);
+                }, 1200);
             });
 
-            originalInput.addEventListener('input', () => {
-                if (originalInput.classList.contains('error')) {
-                    clearMessage();
-                }
-            });
+            card.appendChild(btnLogin);
+            card.appendChild(accordionContainer);
+            card.appendChild(passwordContainer);
+            card.appendChild(btnConfirm);
+            overlay.appendChild(card);
+            document.body.appendChild(overlay);
 
-            shortInput.addEventListener('click', () => {
-                if (shortInput.value) {
-                    shortInput.select();
-                    navigator.clipboard.writeText(shortInput.value).then(() => {
-                        showMessage('Скопировано в буфер обмена!', 'success');
-                        setTimeout(clearMessage, 2000);
-                    }).catch(() => {
-                        // Fallback для старых браузеров
-                        document.execCommand('copy');
-                        showMessage('Скопировано!', 'success');
-                        setTimeout(clearMessage, 2000);
-                    });
-                }
+            btnLogin.addEventListener('click', () => {
+                accordionHeader.click();
             });
+        })();
+
+        // ==========================================
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // ==========================================
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function clearMessage() {
+            message.textContent = '';
+            message.className = 'message';
+            originalInput.classList.remove('error');
+        }
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = 'message ' + type;
+        }
+
+        // ==========================================
+        // СОКРАЩЕНИЕ ССЫЛКИ
+        // ==========================================
+        async function shortenUrl() {
+            if (!isAuthReady || !authToken) {
+                showMessage('⏳ Ещё идёт авторизация, подождите...', 'error');
+                return;
+            }
+
+            clearMessage();
+            resultLink.classList.remove('visible');
+            shortInput.value = '';
+
+            const url = originalInput.value.trim();
+
+            if (!url) {
+                originalInput.classList.add('error');
+                showMessage('Пожалуйста, введите ссылку', 'error');
+                return;
+            }
+
+            if (!isValidUrl(url)) {
+                originalInput.classList.add('error');
+                showMessage('Некорректный формат ссылки', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            showMessage('Сокращаю...', '');
+
+            try {
+                const response = await fetch('/api/shorten', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ url })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || `Ошибка сервера (${response.status})`);
+                }
+
+                const shortUrl = data.shortUrl || data.fullShortUrl;
+
+                if (shortUrl) {
+                    shortInput.value = shortUrl;
+                    resultLink.href = shortUrl;
+                    resultLink.textContent = shortUrl;
+                    resultLink.classList.add('visible');
+                    showMessage('✅ Ссылка успешно сокращена!', 'success');
+                } else {
+                    throw new Error('Пустой ответ сервера');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showMessage('❌ ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        // ==========================================
+        // ОБРАБОТЧИКИ СОБЫТИЙ
+        // ==========================================
+        submitBtn.addEventListener('click', shortenUrl);
+
+        originalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                shortenUrl();
+            }
         });
 
-(function () {
-  // РАЗМЕТКА
-  const overlay = document.createElement('div');
-  overlay.className = 'auth-overlay';
-  overlay.id = 'authOverlay';
+        originalInput.addEventListener('input', () => {
+            if (originalInput.classList.contains('error')) clearMessage();
+        });
 
-  const card = document.createElement('div');
-  card.className = 'auth-card';
-
-  // Кнопка ВОЙТИ
-  const btnLogin = document.createElement('button');
-  btnLogin.className = 'btn-login';
-  btnLogin.textContent = 'ВОЙТИ';
-
-  // Аккордеон
-  const accordionContainer = document.createElement('div');
-  accordionContainer.className = 'accordion-container';
-
-  const accordionHeader = document.createElement('button');
-  accordionHeader.className = 'accordion-header';
-  accordionHeader.innerHTML = 'кто вы? <span class="arrow">▼</span>';
-
-  const accordionBody = document.createElement('div');
-  accordionBody.className = 'accordion-body';
-
-  const options = ['разработчик', 'проверяющий'];
-  let selectedRole = null;
-
-  options.forEach(role => {
-    const opt = document.createElement('div');
-    opt.className = 'accordion-option';
-    opt.textContent = role;
-    opt.addEventListener('click', () => {
-      document.querySelectorAll('.accordion-option').forEach(o => o.classList.remove('selected'));
-      opt.classList.add('selected');
-      selectedRole = role;
-      checkConfirm();
-    });
-    accordionBody.appendChild(opt);
-  });
-
-  accordionHeader.addEventListener('click', () => {
-    const isOpen = accordionBody.classList.toggle('open');
-    accordionHeader.classList.toggle('open', isOpen);
-  });
-
-  accordionContainer.appendChild(accordionHeader);
-  accordionContainer.appendChild(accordionBody);
-
-  // Поле пароля
-  const passwordContainer = document.createElement('div');
-  passwordContainer.className = 'password-container';
-
-  const passwordInput = document.createElement('input');
-  passwordInput.className = 'password-input';
-  passwordInput.type = 'password';
-  passwordInput.placeholder = 'введите пароль';
-  passwordInput.autocomplete = 'off';
-
-  const errorMsg = document.createElement('div');
-  errorMsg.className = 'error-msg';
-
-  passwordInput.addEventListener('input', () => {
-    passwordInput.classList.remove('error');
-    errorMsg.textContent = '';
-    checkConfirm();
-  });
-
-  passwordInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      btnConfirm.click();
-    }
-  });
-
-  passwordContainer.appendChild(passwordInput);
-  passwordContainer.appendChild(errorMsg);
-
-  // Кнопка подтверждения
-  const btnConfirm = document.createElement('button');
-  btnConfirm.className = 'btn-confirm';
-  btnConfirm.textContent = 'Подтвердить';
-
-  function checkConfirm() {
-    if (selectedRole && passwordInput.value.trim().length > 0) {
-      btnConfirm.classList.add('active');
-    } else {
-      btnConfirm.classList.remove('active');
-    }
-  }
-
-  btnConfirm.addEventListener('click', () => {
-    const password = passwordInput.value.trim();
-
-    if (!selectedRole) {
-      errorMsg.textContent = '⚠ Выберите роль';
-      return;
-    }
-
-    if (password !== '123') {
-      passwordInput.classList.add('error');
-      errorMsg.textContent = '❌ Неверный пароль! Попробуйте ещё раз.';
-      passwordInput.value = '';
-      passwordInput.focus();
-      btnConfirm.classList.remove('active');
-      return;
-    }
-
-    // Успешная авторизация
-    errorMsg.className = 'success-msg';
-    errorMsg.textContent = ` Добро пожаловать, ${selectedRole}!`;
-    btnConfirm.disabled = true;
-
-    setTimeout(() => {
-      overlay.style.opacity = '0';
-      overlay.style.transition = 'opacity 0.4s';
-      setTimeout(() => {
-        overlay.remove();
-        showPageContent(selectedRole);
-      }, 400);
-    }, 1200);
-  });
-
-  // Собираем карточку
-  card.appendChild(btnLogin);
-  card.appendChild(accordionContainer);
-  card.appendChild(passwordContainer);
-  card.appendChild(btnConfirm);
-  overlay.appendChild(card);
-  document.body.appendChild(overlay);
-
-  // Фокус на аккордеон при клике на ВОЙТИ
-  btnLogin.addEventListener('click', () => {
-    accordionHeader.click();
-  });
-
-  //КОНТЕНТ СТРАНИЦЫ
-  const pageContent = document.createElement('div');
-  pageContent.className = 'page-content';
-  pageContent.id = 'pageContent';
-  document.body.appendChild(pageContent);
-
-  function showPageContent(role) {
-    pageContent.style.display = 'block';
-    pageContent.innerHTML = `
-      <h1>Добро пожаловать!</h1>
-      <p>Вы вошли как: <strong>${role}</strong></p>
-      <p style="margin-top:20px; font-size:18px; color:#888;">Здесь будет основной контент вашей страницы.</p>
-    `;
-  }
-})();
+        shortInput.addEventListener('click', () => {
+            if (shortInput.value) {
+                shortInput.select();
+                navigator.clipboard.writeText(shortInput.value).then(() => {
+                    showMessage('📋 Скопировано!', 'success');
+                    setTimeout(clearMessage, 2000);
+                }).catch(() => {
+                    document.execCommand('copy');
+                    showMessage('📋 Скопировано!', 'success');
+                    setTimeout(clearMessage, 2000);
+                });
+            }
+        });
     </script>
-
 </body>
 </html>
