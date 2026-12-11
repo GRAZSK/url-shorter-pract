@@ -88,38 +88,7 @@ url-shorter/
 
 ## Быстрый старт
 
-### 1. Клонирование/копирование проекта
-
-```bash
-git clone <repository-url>
-cd url-shorter
-```
-
-### 2. Настройка переменных окружения
-
-Windows (PowerShell):
-```powershell
-Copy-Item .env.example .env
-```
-
-Linux/macOS/Git Bash:
-```bash
-cp .env.example .env
-```
-
-Содержимое `.env`:
-```env
-PORT=8080
-BASE_URL=http://localhost:3000
-DB_HOST=db
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_NAME=shortener
-DB_PORT=5432
-JWT_SECRET=secret_jwt_key
-```
-
-### 3. Запуск проекта
+### 1. Запуск проекта
 
 ```bash
 docker compose up -d --build
@@ -130,7 +99,7 @@ docker compose up -d --build
 - `up -d` — запускает все контейнеры в фоновом режиме
 - Первый запуск может занять 1-3 минуты (скачивание образов)
 
-### 4. Проверка работы
+### 2. Проверка работы
 
 ```bash
 docker compose ps
@@ -142,7 +111,7 @@ docker compose logs -f app
 - `url-shorter-app-1` — Node.js
 - `url-shorter-nginx-1` — Nginx
 
-### 5. Открытие в браузере
+### 3. Открытие в браузере
 
 http://localhost:3000
 
